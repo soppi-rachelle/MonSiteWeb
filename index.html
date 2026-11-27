@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Maison Éclat — une sélection de pièces élégantes pour vous distinguer chaque jour.">
+  <title>Maison Éclat — Boutique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="announcement">
+    <p>Livraison offerte dès 80 €</p>
+  </div>
+
+  <header class="header">
+    <a class="brand" href="#" aria-label="Maison Éclat, accueil">MAISON ÉCLAT</a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="#nouveautes">Nouveautés</a>
+      <a href="#collection">Collection</a>
+      <a href="#univers">Notre univers</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" type="button" aria-label="Rechercher">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
+      </button>
+      <button class="icon-button bag-button" type="button" aria-label="Panier">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"></path><path d="M9 10V6a3 3 0 0 1 6 0v4"></path></svg>
+        <span class="bag-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="univers">
+      <div class="hero-content">
+        <p class="eyebrow">Nouvelle collection · 2026</p>
+        <h1>L’élégance,<br><em>tout simplement.</em></h1>
+        <p class="hero-copy">Des essentiels soigneusement choisis pour vivre chaque jour avec style.</p>
+        <a class="button" href="#nouveautes">Découvrir la collection <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-image" role="img" aria-label="Sélection élégante de mode"></div>
+    </section>
+
+    <section class="products section" id="nouveautes">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Nos coups de cœur</p>
+          <h2>Nouveautés</h2>
+        </div>
+        <a class="text-link" href="#collection">Voir toute la collection <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="product-grid">
+        <article class="product-card">
+          <div class="product-image product-image-one">
+            <span class="badge">Nouveau</span>
+            <button class="quick-add" type="button" data-name="Manteau Sable">Ajouter au panier</button>
+          </div>
+          <div class="product-info">
+            <div><h3>Manteau Sable</h3><p>Édition automne</p></div>
+            <p class="price">189 €</p>
+          </div>
+        </article>
+        <article class="product-card">
+          <div class="product-image product-image-two">
+            <button class="quick-add" type="button" data-name="Sac Atelier">Ajouter au panier</button>
+          </div>
+          <div class="product-info">
+            <div><h3>Sac Atelier</h3><p>Cuir texturé</p></div>
+            <p class="price">129 €</p>
+          </div>
+        </article>
+        <article class="product-card">
+          <div class="product-image product-image-three">
+            <span class="badge">Exclusivité</span>
+            <button class="quick-add" type="button" data-name="Écharpe Lin">Ajouter au panier</button>
+          </div>
+          <div class="product-info">
+            <div><h3>Écharpe Lin</h3><p>Finitions à la main</p></div>
+            <p class="price">59 €</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="story" id="collection">
+      <div class="story-image" role="img" aria-label="Atelier créatif de la boutique"></div>
+      <div class="story-content">
+        <p class="eyebrow">Notre savoir-faire</p>
+        <h2>Le beau, à portée de main.</h2>
+        <p>Nous imaginons une garde-robe durable, composée de matières naturelles et de pièces intemporelles. Chaque création est choisie avec attention pour accompagner votre quotidien.</p>
+        <a class="text-link" href="#univers">Découvrir notre univers <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="newsletter">
+      <p class="eyebrow">La lettre Éclat</p>
+      <h2>Nos nouvelles, rien que pour vous.</h2>
+      <form id="newsletter-form">
+        <label class="sr-only" for="email">Adresse e-mail</label>
+        <input id="email" type="email" placeholder="Votre adresse e-mail" required>
+        <button type="submit" aria-label="S’inscrire">→</button>
+      </form>
+      <p class="form-message" role="status"></p>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#">MAISON ÉCLAT</a>
+    <p>© 2026 Maison Éclat</p>
+    <div>
+      <a href="#">Instagram</a>
+      <a href="#">Pinterest</a>
+    </div>
+  </footer>
+
+  <script>
+    const bagCount = document.querySelector(".bag-count");
+    let count = 0;
+
+    document.querySelectorAll(".quick-add").forEach((button) => {
+      button.addEventListener("click", () => {
+        count += 1;
+        bagCount.textContent = count;
+        bagCount.classList.add("bump");
+        button.textContent = "Ajouté ✓";
+        setTimeout(() => {
+          bagCount.classList.remove("bump");
+          button.textContent = "Ajouter au panier";
+        }, 1800);
+      });
+    });
+
+    document.querySelector("#newsletter-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const message = document.querySelector(".form-message");
+      message.textContent = "Merci ! Vous êtes maintenant inscrite.";
+      form.reset();
+    });
+  </script>
+</body>
+</html>
